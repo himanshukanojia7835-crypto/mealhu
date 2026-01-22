@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mealhub Online Food Delivery</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <ul class="nav-list">
+             <li class="logo">
+        <img src="img/images.jpg" alt="Mealhub Logo">
+    </li>
+            <li class="logo">Mealhub</li>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="rightnave">
+            <input type="text" placeholder="Search food">
+            <button class="btn">Search</button>
+           <button id="authBtn" onclick="authAction()">Login</button>
+<span id="userName" style="margin-left:10px;font-weight:bold;"></span>
+
+        </div>
+    </nav>
+   <!-- LOGIN MODAL -->
+<div id="loginModal" class="login-modal">
+  <div class="login-box">
+    <h2>Login</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p style="margin-top:10px;">
+      New user?
+      <span style="color:blue;cursor:pointer;" onclick="openSignup()">Signup</span>
+    </p>
+
+    <p id="msg"></p>
+    <span class="close" onclick="closeLogin()">✖</span>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL (❗ OUTSIDE loginModal) -->
+<div id="signupModal" class="login-modal">
+  <div class="login-box">
+    <h2>Signup</h2>
+
+    <input type="text" id="newUsername" placeholder="Create Username">
+    <input type="password" id="newPassword" placeholder="Create Password">
+
+    <button onclick="signup()">Register</button>
+
+    <p id="signupMsg"></p>
+
+    <p style="margin-top:10px;">
+      Already have an account?
+      <span style="color:blue;cursor:pointer;" onclick="openLoginFromSignup()">Login</span>
+    </p>
+
+    <span class="close" onclick="closeSignup()">✖</span>
+  </div>
+</div>
+    <!-- SIGNUP MODAL -->
+<div id="signupModal" class="login-modal">
+  <div class="login-box">
+    <h2>Signup</h2>
+
+    <input type="text" id="newUsername" placeholder="Create Username">
+    <input type="password" id="newPassword" placeholder="Create Password">
+
+    <button onclick="signup()">Register</button>
+
+    <p id="signupMsg"></p>
+
+    <p style="margin-top:10px;">
+      Already have an account?
+      <span style="color:blue;cursor:pointer;" onclick="openLoginFromSignup()">Login</span>
+    </p>
+
+    <span class="close" onclick="closeSignup()">✖</span>
+  </div>
+</div>
+
+</div>
+
+  <div class="cart">
+    <h4>
+  🛒 Cart
+  <span id="cart-count" class="cart-badge">0</span>
+</h4>
+    <ul id="cart-items"></ul>
+    <p>Total: ₹<span id="total">0</span></p>
+    <button onclick="checkout()">Checkout</button>
+</div>
+
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <h1>Mealhub</h1>
+        <p>Mealhub give you something special</p>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="menu">
+        <h2>Our Popular Foods</h2>
+
+        <div class="menu-container">
+
+            <div class="menu-card">
+                <img src="img/pasta.jpg" alt="Pasta"> 
+                <h3>White Sauce Pasta</h3>
+                <p>Creamy pasta with Italian herbs</p>
+                <span>₹179</span>
+                <button onclick="addToCart('White Sauce Pasta',179)">Order Now</button>
+
+            </div>
+
+            <div class="menu-card">
+                <img src="img/ice cream.jpg" alt="Ice Cream">
+                <h3>Chocolate Ice Cream</h3>
+                <p>Rich & creamy chocolate delight</p>
+                <span>₹99</span>
+                <button onclick="addToCart('Chocolate Ice Cream',99)">Order Now</button>
+            </div>
+
+            <div class="menu-card">
+                <img src="img/sandwich.jpg" alt="Sandwich">
+                <h3>Veg Sandwich</h3>
+                <p>Fresh veggies with toasted bread</p>
+                <span>₹129</span>
+                <button onclick="addToCart('Veg Sandwich',129)">Order Now</button>
+            </div>
+
+            <div class="menu-card">
+                <img src="img/fries.jpg" alt="Fries">
+                <h3>Crispy French Fries</h3>
+                <p>Golden & crunchy fries</p>
+                <span>₹89</span>
+                <button onclick="addToCart('Crispy French fries',89)">Order Now</button>
+            </div>
+
+            <div class="menu-card">
+                <img src="img/momos.jpg" alt="Momos">
+                <h3>Veg Momos</h3>
+                <p>Steamed momos with spicy chutney</p>
+                <span>₹149</span>
+                <button onclick="addToCart('Veg Momos',149)">Order Now</button>
+            </div>
+
+                    <div class="menu-card">
+                <img src="img/biryani.jpg" alt="Biryani">
+                <h3>Chicken Biryani</h3>
+                <p>Aromatic rice with spicy chicken</p>
+                <span>₹219</span>
+                <button onclick="addToCart('Chicken Biryani',219)">Order Now</button>
+            </div>
+
+            <div class="menu-card">
+                <img src="img/pizza.avif" alt="Pizza">
+                <h3>Cheese Pizza</h3>
+                <p>Loaded with mozzarella cheese</p>
+                <span>₹249</span>
+               <button onclick="addToCart('Cheese Pizza',249)">Order Now</button>
+            </div>
+
+            <div class="menu-card">
+                <img src="img/burger.jpg" alt="Burger">
+                <h3>Cheese Burger</h3>
+                <p>Juicy burger with extra cheese</p>
+                <span>₹149</span>
+                <button onclick="addToCart('Cheese Burger',149)">Order Now</button>
+            </div>
+
+        </div>
+    </section>
+
+<script>
+let total = 0;
+
+function addToCart(item, price) {
+    const cartItems = document.getElementById("cart-items");
+
+    if (!cartItems) {
+        alert("Cart element not found ❌");
+        return;
+    }
+
+    const li = document.createElement("li");
+    li.innerHTML = `${item} - ₹${price} 
+    <button onclick="removeItem(this, ${price})">❌</button>`;
+
+    cartItems.appendChild(li);
+
+    total += price;
+    document.getElementById("total").innerText = total;
+    updateCartCount();
+
+    saveCart();
+}
+
+function removeItem(btn, price){
+    btn.parentElement.remove();
+    total -= price;
+    document.getElementById("total").innerText = total;
+    updateCartCount();
+    saveCart();
+}
+
+
+function clearCart(){
+    document.getElementById("cart-items").innerHTML = "";
+    total = 0;
+    document.getElementById("total").innerText = total;
+    localStorage.removeItem("cart");
+localStorage.removeItem("total");
+    updateCartCount();
+}
+
+
+function checkout(){
+
+    let isLoggedIn = localStorage.getItem("loggedIn");
+
+    if(!isLoggedIn){
+        alert("Please login to place your order 🔐");
+        openLogin();
+        return;
+    }
+
+    if(total === 0){
+        alert("Cart is empty");
+        return;
+    }
+
+    alert("Order placed successfully! Total: ₹" + total);
+    clearCart();
+}
+
+
+function saveCart(){
+    localStorage.setItem("cart", document.getElementById("cart-items").innerHTML);
+    localStorage.setItem("total", total);
+}
+
+function loadCart(){
+    const savedCart = localStorage.getItem("cart");
+    const savedTotal = localStorage.getItem("total");
+
+    if(savedCart){
+        document.getElementById("cart-items").innerHTML = savedCart;
+        total = Number(savedTotal);
+        document.getElementById("total").innerText = total;
+    }
+    updateCartCount();
+}
+
+</script>
+<script>
+function logout(){
+  localStorage.removeItem("loggedIn");
+  localStorage.removeItem("loggedUser");
+
+  updateNavbar();
+  alert("Logged out successfully");
+}
+</script>
+
+<script>
+function openLogin(){
+    document.getElementById("loginModal").style.display = "flex";
+}
+
+function closeLogin(){
+    document.getElementById("loginModal").style.display = "none";
+}
+</script>
+<script>
+function authAction(){
+    let isLoggedIn = localStorage.getItem("loggedIn");
+
+    if(isLoggedIn){
+        logout();   // agar logged in hai → logout
+    } else {
+        openLogin(); // agar logged out hai → login modal
+    }
+}
+</script>
+<script>
+window.onload = function(){
+    loadCart();
+    updateNavbar();
+}
+</script>
+<script>
+/* OPEN & CLOSE */
+function openSignup(){
+  document.getElementById("loginModal").style.display = "none";
+  document.getElementById("signupModal").style.display = "flex";
+}
+
+function closeSignup(){
+  document.getElementById("signupModal").style.display = "none";
+}
+
+function openLoginFromSignup(){
+  document.getElementById("signupModal").style.display = "none";
+  document.getElementById("loginModal").style.display = "flex";
+}
+
+/* SIGNUP */
+function signup(){
+  let user = document.getElementById("newUsername").value;
+  let pass = document.getElementById("newPassword").value;
+
+  if(user === "" || pass === ""){
+    document.getElementById("signupMsg").innerText = "Fill all fields ❌";
+    return;
+  }
+
+  localStorage.setItem("username", user);
+  localStorage.setItem("password", pass);
+
+  document.getElementById("signupMsg").innerText = "Signup Successful ✅";
+  document.getElementById("signupMsg").style.color = "green";
+
+  setTimeout(() => {
+  closeLogin();
+  updateNavbar();   // ⭐ VERY IMPORTANT
+}, 1000);
+}
+
+function login(){
+  let user = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+
+  let savedUser = localStorage.getItem("username");
+  let savedPass = localStorage.getItem("password");
+
+  let msg = document.getElementById("msg");
+
+  if(user === "" || pass === ""){
+    msg.innerText = "Please fill all fields ❌";
+    msg.style.color = "red";
+    return;
+  }
+
+  if(user === savedUser && pass === savedPass){
+    localStorage.setItem("loggedIn", "true");
+    localStorage.setItem("loggedUser", user);
+
+    msg.innerText = "Login Successful ✅";
+    msg.style.color = "green";
+
+    setTimeout(() => {
+      closeLogin();
+      updateNavbar();
+    }, 1000);
+
+  } else {
+    msg.innerText = "Wrong Username or Password ❌";
+    msg.style.color = "red";
+  }
+}
+</script>
+<script>
+function updateNavbar(){
+  let isLoggedIn = localStorage.getItem("loggedIn");
+  let user = localStorage.getItem("loggedUser");
+
+  let btn = document.getElementById("authBtn");
+  let nameSpan = document.getElementById("userName");
+
+  if(isLoggedIn){
+    btn.innerText = "Logout";
+    nameSpan.innerText = "👤 " + user;
+  } else {
+    btn.innerText = "Login";
+    nameSpan.innerText = "";
+  }
+}
+</script>
+<script>
+function updateCartCount(){
+  let count = document.getElementById("cart-items").children.length;
+  document.getElementById("cart-count").innerText = count;
+}
+</script>
+</body>
+</html>
